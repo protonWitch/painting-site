@@ -450,3 +450,19 @@ figcaption {
     min-height: clamp(260px, calc(100vh - 330px), 640px);
   }
 }
+
+/* Normal desktop button size */
+.arrow {
+  width: 50px;
+  height: 50px;
+  font-size: 30px;
+}
+
+/* Smaller buttons on mobile devices */
+@media screen and (max-width: 600px) {
+  .arrow {
+    width: 30px;
+    height: 30px;
+    font-size: 18px;
+  }
+}
