@@ -1,2 +1,320 @@
-body { font-family: Georgia, serif; max-width: 900px; margin: auto; padding: 2rem; }
-img { max-width: 100%; }
+:root {
+  --bg: #a9e9ff;
+  --ink: #0b2a4a;
+  --accent: #0b63ff;
+  --paper: #f7fcff;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 1rem;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Georgia, "Palatino Linotype", serif;
+  line-height: 1.65;
+}
+header {
+  text-align: center;
+  padding: 2.5rem 1rem 1.5rem;
+}
+h1 {
+  margin: 0 0 1.2rem;
+  font-size: clamp(2rem, 6vw, 3.6rem);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+nav {
+  display: flex;
+  gap: 0.8rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.btn {
+  display: inline-block;
+  padding: 0.6rem 1.5rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  text-decoration: none;
+  font-size: 1.05rem;
+}
+.btn:hover {
+  background: var(--accent);
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1rem 3rem;
+}
+
+.carousel {
+  margin: 1rem 0 3rem;
+}
+.frame {
+  position: relative;
+  background: var(--paper);
+  padding: 1rem;
+  border: 2px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--ink);
+}
+.slide {
+  display: none;
+  margin: 0;
+  text-align: center;
+}
+.slide.active {
+  display: block;
+  animation: fade 0.6s ease;
+}
+.slide img {
+  width: 100%;
+  height: min(62vh, 560px);
+  object-fit: contain;
+  background: #dbeffa;
+  display: block;
+}
+figcaption {
+  padding-top: 0.7rem;
+  font-style: italic;
+}
+.arrow {
+  position: absolute;
+  top: 45%;
+  transform: translateY(-50%);
+  width: 2.8rem;
+  height: 2.8rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.arrow:hover {
+  background: var(--accent);
+}
+.prev {
+  left: 1.5rem;
+}
+.next {
+  right: 1.5rem;
+}
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 1.6rem;
+}
+.dots button {
+  width: 0.85rem;
+  height: 0.85rem;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  background: transparent;
+  cursor: pointer;
+}
+.dots button.active {
+  background: var(--ink);
+}
+
+.panel {
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  padding: 1.5rem 1.8rem;
+  margin-bottom: 1.5rem;
+  max-width: 70ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+.panel h2 {
+  margin-top: 0;
+  font-weight: 400;
+  font-size: 1.8rem;
+}
+.panel a {
+  color: var(--accent);
+}
+
+footer {
+  text-align: center;
+  padding: 1.5rem;
+  font-size: 0.9rem;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slide.active {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+h1 a {
+  color: inherit;
+  text-decoration: none;
+}
+.btn[aria-current="page"] {
+  background: var(--accent);
+}
+.back {
+  text-align: center;
+}
+
+/* Title font and background */
+h1 {
+  font-family: "Dancing Script", "Brush Script MT", cursive;
+  font-weight: 700;
+  font-size: clamp(2.6rem, 8vw, 4.8rem);
+  line-height: 1.1;
+}
+html {
+  min-height: 100%;
+  background: linear-gradient(180deg, #86e0ff 0%, #bdeeff 50%, #e6f8ff 100%)
+    fixed;
+}
+body {
+  background: transparent;
+  position: relative;
+  min-height: 100vh;
+}
+body::before {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 36vh;
+  z-index: -1;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320' preserveAspectRatio='none'%3E%3Cpath fill='%23b4e6fa' d='M0 220 L120 120 L220 190 L360 70 L500 200 L640 110 L780 210 L940 60 L1080 190 L1220 100 L1340 180 L1440 130 V320 H0Z'/%3E%3Cpath fill='%2389d2f0' d='M0 270 L140 170 L260 240 L420 130 L560 250 L720 160 L880 260 L1040 150 L1180 250 L1320 180 L1440 240 V320 H0Z'/%3E%3Cpath fill='%2360b6e0' d='M0 305 L180 230 L320 285 L500 215 L680 290 L860 225 L1040 292 L1220 230 L1440 290 V320 H0Z'/%3E%3C/svg%3E")
+    bottom / 100% 100% no-repeat;
+}
+.back {
+  margin-top: 2rem;
+}
+
+/* Polish: fonts */
+body {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.2rem;
+}
+.btn {
+  font-family: "Jost", system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  padding: 0.65rem 1.8rem;
+  background: transparent;
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.btn:hover,
+.btn[aria-current="page"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+footer {
+  font-family: "Jost", system-ui, sans-serif;
+  font-size: 0.85rem;
+}
+
+/* Polish: carousel */
+.frame {
+  background: #fff;
+  padding: 1.4rem;
+  border: 0;
+  border-radius: 4px;
+  box-shadow:
+    0 2px 4px rgba(11, 42, 74, 0.08),
+    0 24px 60px -12px rgba(11, 42, 74, 0.35);
+}
+.slide img {
+  height: min(64vh, 580px);
+  background: #f1f7fb;
+  border: 1px solid rgba(11, 42, 74, 0.12);
+}
+figcaption {
+  padding-top: 0.9rem;
+  font-size: 1.4rem;
+  font-style: italic;
+  font-weight: 500;
+}
+.arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0 0.25rem;
+  width: 3rem;
+  height: 3rem;
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--ink);
+  box-shadow: 0 2px 10px rgba(11, 42, 74, 0.3);
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.arrow:hover {
+  background: #fff;
+  color: var(--accent);
+}
+.prev {
+  left: 2rem;
+}
+.next {
+  right: 2rem;
+}
+.dots button {
+  width: 0.6rem;
+  height: 0.6rem;
+  border: 0;
+  background: rgba(11, 42, 74, 0.3);
+  transition:
+    width 0.25s,
+    background 0.25s;
+}
+.dots button.active {
+  width: 1.7rem;
+  border-radius: 999px;
+  background: var(--ink);
+}
+
+/* Polish: About and Contact panels */
+.panel {
+  background: #fff;
+  border: 0;
+  border-radius: 4px;
+  padding: 2rem 2.2rem;
+  font-size: 1.25rem;
+  box-shadow:
+    0 2px 4px rgba(11, 42, 74, 0.08),
+    0 20px 50px -14px rgba(11, 42, 74, 0.3);
+}
+.panel h2 {
+  font-size: 2.3rem;
+  font-weight: 600;
+}
