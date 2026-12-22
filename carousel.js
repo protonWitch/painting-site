@@ -21,7 +21,7 @@ function show(i) {
   dots.forEach((d, n) => d.classList.toggle("active", n === current));
 }
 function start() {
-  timer = setInterval(() => show(current + 1), 4500);
+  timer = setInterval(() => show(current + 1), 7000);
 }
 function restart() {
   clearInterval(timer);
