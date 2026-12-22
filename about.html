@@ -12,7 +12,7 @@
     />
     <link rel="stylesheet" href="style.css" />
   </head>
-  <body>
+  <body class="about-page">
     <header>
       <h1><a href="index.html">Mountain Portraits by Monika</a></h1>
       <nav>
@@ -21,14 +21,44 @@
       </nav>
     </header>
 
-    <main>
+    <main class="about-layout">
       <section class="panel">
         <h2>About me</h2>
         <p>
-          Write a few sentences about yourself and your painting here: how you
-          started, what draws you to mountains, and the materials you paint
-          with.
+          I'm a watercolor artist based in Coloroado's front range. There's
+          nothig more inspiring to me than the majestic and forbidding rock and
+          ice or mountain ranges. I'm drawn into them on adventures and I draw
+          from them for my paintings.
         </p>
+      </section>
+      <section class="carousel" aria-label="Photos of me and my work">
+        <div class="frame">
+          <figure class="slide active">
+            <img src="images/about1.jpg" alt="Describe photo 1" />
+            <figcaption>Biking in Crested Butte</figcaption>
+          </figure>
+          <figure class="slide">
+            <img src="images/about2.jpg" alt="Describe photo 2" />
+            <figcaption>Hiking on Mount Bethel</figcaption>
+          </figure>
+          <figure class="slide">
+            <img src="images/about3.jpg" alt="Describe photo 3" />
+            <figcaption>My husband and I on a snowboarding trip</figcaption>
+          </figure>
+          <figure class="slide">
+            <img src="images/about4.jpg" alt="Describe photo 3" />
+            <figcaption>My cat Artemis</figcaption>
+          </figure>
+          <figure class="slide">
+            <img src="images/about5.jpg" alt="Describe photo 3" />
+            <figcaption>Drinks in Peru</figcaption>
+          </figure>
+          <button class="arrow prev" aria-label="Previous photo">
+            &#8249;
+          </button>
+          <button class="arrow next" aria-label="Next photo">&#8250;</button>
+        </div>
+        <div class="dots" role="tablist" aria-label="Choose a photo"></div>
       </section>
       <p class="back"><a class="btn" href="index.html">Back</a></p>
     </main>
@@ -37,5 +67,6 @@
     <script>
       document.getElementById("year").textContent = new Date().getFullYear();
     </script>
+    <script src="carousel.js"></script>
   </body>
 </html>

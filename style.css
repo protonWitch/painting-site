@@ -318,3 +318,135 @@ figcaption {
   font-size: 2.3rem;
   font-weight: 600;
 }
+
+/* Translucent carousel */
+.frame {
+  background: rgba(255, 255, 255, 0.28);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 20px 50px -18px rgba(11, 42, 74, 0.35);
+}
+.slide img {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 8px 24px -8px rgba(11, 42, 74, 0.35);
+}
+
+/* Translucent About and Contact panels */
+.panel {
+  background: rgba(255, 255, 255, 0.28);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 20px 50px -18px rgba(11, 42, 74, 0.35);
+}
+
+/* About page: text and carousel side by side */
+.about-page header {
+  padding: 1.2rem 1rem 0.8rem;
+}
+.about-page h1 {
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  margin-bottom: 0.7rem;
+}
+
+@media (min-width: 900px) {
+  .about-page main {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 2rem;
+    align-items: center;
+    max-width: 1200px;
+  }
+  .about-page .panel {
+    max-width: none;
+    margin: 0;
+  }
+  .about-page .carousel {
+    margin: 0;
+  }
+  .about-page .slide img {
+    height: clamp(220px, calc(100vh - 400px), 520px);
+  }
+  .about-page .back {
+    grid-column: 1 / -1;
+    margin-top: 0.5rem;
+  }
+}
+/* About page: symmetrical, matching halves */
+@media (min-width: 900px) {
+  .about-page main {
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+    gap: 1.8rem;
+    max-width: 1150px;
+  }
+
+  /* Text box fills the same height as the carousel, text centered vertically */
+  .about-page .panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2rem 2.4rem;
+    border-radius: 4px;
+  }
+
+  /* Carousel fills the same height; dots move inside the frame */
+  .about-page .carousel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .about-page .frame {
+    flex: 1;
+    padding: 1.4rem 1.4rem 3.2rem;
+    border-radius: 4px;
+  }
+  .about-page .dots {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 1.1rem;
+    margin: 0;
+  }
+}
+/* About page: bigger photos, smaller caption, narrower text column */
+.about-page .slide figcaption {
+  font-size: 0.95rem;
+  padding-top: 0.45rem;
+}
+
+@media (min-width: 900px) {
+  .about-page main {
+    grid-template-columns: 1fr 1.6fr;
+    max-width: 1250px;
+  }
+  .about-page .frame {
+    padding: 1rem 1rem 2.6rem;
+  }
+  .about-page .dots {
+    bottom: 0.9rem;
+  }
+  .about-page .slide img {
+    height: clamp(260px, calc(100vh - 330px), 640px);
+  }
+}
+
+/* About page: photo fills the frame, no empty gap */
+@media (min-width: 900px) {
+  .about-page .frame {
+    display: flex;
+    flex-direction: column;
+  }
+  .about-page .slide.active {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .about-page .slide img {
+    flex: 1;
+    height: auto;
+    min-height: clamp(260px, calc(100vh - 330px), 640px);
+  }
+}
